@@ -4,6 +4,7 @@ namespace YourStoryz\StatamicYourStoryz\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Statamic\CP\PublishForm;
 use Statamic\Facades\Blueprint;
 use Statamic\Facades\File;
 use Statamic\Facades\YAML;
@@ -24,29 +25,15 @@ class ConfigController extends Controller
         $config[$data['storiable_type'].'_id'] = $data['storiable_id'];
         $config['include_departments'] = $data['include_departments'];
 
-        $blueprint = $this->getBlueprint();
-
-        $fields = $blueprint
-            ->fields()
-            ->addValues($config)
-            ->preProcess();
-
-        return view('statamic-yourstoryz::settings.edit', [
-            'blueprint' => $blueprint->toPublishArray(),
-            'values' => $fields->values(),
-            'meta' => $fields->meta(),
-        ]);
+        return PublishForm::make($this->getBlueprint())
+            ->title(__('YourStoryz config'))
+            ->values($config)
+            ->submittingTo(cp_route('yourstoryz.update'));
     }
 
     public function update(Request $request)
     {
-        $blueprint = $this->getBlueprint();
-
-        $fields = $blueprint->fields()->addValues($request->all());
-
-        $fields->validate();
-
-        $values = $fields->process()->values();
+        $values = PublishForm::make($this->getBlueprint())->submit($request->all());
 
         $config['storiable_type'] = $values['storiable_type'];
         $config['storiable_id'] = match ($values['storiable_type']) {

@@ -7,12 +7,6 @@ parameters:
 			path: src/Http/Controllers/ConfigController.php
 
 		-
-			message: '#^Parameter \#1 \$view of function view expects view\-string\|null, string given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Http/Controllers/ConfigController.php
-
-		-
 			message: '#^Call to an undefined method Statamic\\Contracts\\Entries\\QueryBuilder\:\:where\(\)\.$#'
 			identifier: method.notFound
 			count: 2
