@@ -2,6 +2,15 @@
 
 All notable changes to `statamic-yourstoryz` will be documented in this file.
 
+## 0.2.1 - 2026-12-24
+
+### What's Changed
+
+* Support Laravel 13 next to Laravel 12 (#23)
+* Require `sharestoryz/laravel-yourstoryz` ^1.0
+
+**Full Changelog**: https://github.com/sharestoryz/statamic-yourstoryz/compare/0.2.0...0.2.1
+
 ## Release 0.2.0 - 2026-12-24
 
 ### What's Changed
