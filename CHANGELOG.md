@@ -2,6 +2,20 @@
 
 All notable changes to `statamic-yourstoryz` will be documented in this file.
 
+## Release 0.2.0 - 2026-12-24
+
+### What's Changed
+
+* Support Statamic 6 by @jurnskie in https://github.com/sharestoryz/statamic-yourstoryz/pull/22
+
+This release requires Statamic 6. Sites on Statamic 5 stay on `^0.1.5`; fixes for that line are made on the `0.1.x` branch.
+
+The settings screen now uses Statamic's own `PublishForm`. The format of `content/yourstoryz.yaml` is unchanged.
+
+On Statamic 6, newly synced stories keep the time of their creation date. On Statamic 5 only the date was stored.
+
+**Full Changelog**: https://github.com/sharestoryz/statamic-yourstoryz/compare/0.1.5...0.2.0
+
 ## Release 0.1.5 - 2026-08-05
 
 ### What's Changed
